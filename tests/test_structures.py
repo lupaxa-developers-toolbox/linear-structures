@@ -25,8 +25,10 @@ def test_singly_linked_list_inserts_and_pops() -> None:
     items.insert(2, 3)
     items.prepend(0)
     assert list(items) == [0, 1, 2, 3, 4]
-    assert items.pop() == 4
-    assert items.pop(0) == 0
+    tail = items.pop()
+    assert tail == 4
+    head = items.pop(0)
+    assert head == 0
     assert items.get(-1) == 3
     assert items.visualize() == "[1] -> [2] -> [3] -> None"
 
@@ -34,7 +36,8 @@ def test_singly_linked_list_inserts_and_pops() -> None:
 def test_doubly_linked_list_reaches_the_tail_quickly() -> None:
     items = DoublyLinkedList([1, 2, 3, 4])
     assert items[-1] == 4
-    assert items.pop(1) == 2
+    removed = items.pop(1)
+    assert removed == 2
     assert list(items) == [1, 3, 4]
     assert items.visualize() == "[1] <-> [3] <-> [4]"
 
@@ -46,13 +49,15 @@ def test_circular_list_rotates_one_lap() -> None:
     assert list(items) == [2, 3, 1]
     items.rotate(-1)
     assert list(items) == [1, 2, 3]
-    assert items.pop() == 1
+    head = items.pop()
+    assert head == 1
     assert items.visualize() == "[2] -> [3] -> [2]"
     items.prepend(1)
     items.insert(2, 4)
     assert list(items) == [1, 2, 4, 3]
     assert items.get(-1) == 3
-    assert items.pop(-1) == 3
+    tail = items.pop(-1)
+    assert tail == 3
 
 
 def test_empty_list_and_a_bad_index_raise() -> None:
@@ -68,7 +73,8 @@ def test_stacks_share_push_and_pop() -> None:
     for stack in (ArrayStack([1]), LinkedStack([1])):
         stack.push(2)
         assert stack.peek() == 2
-        assert stack.pop() == 2
+        top = stack.pop()
+        assert top == 2
         assert list(stack) == [1]
         assert stack.visualize().splitlines()[0] == "top"
     with pytest.raises(EmptyStructureError, match="The stack is empty."):
